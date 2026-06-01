@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Gateway {
+  id         Int                @id @default(autoincrement())
+  gatewayId  String             @unique
+  name       String?
+  ipAddress  String?
+  lastSeenAt DateTime?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  readings   TelemetryReading[]
+}
+
+model Device {
+  id         Int                @id @default(autoincrement())
+  deviceId   String             @unique
+  name       String?
+  location   String?
+  status     String             @default("ACTIVE")
+  lastSeenAt DateTime?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  readings   TelemetryReading[]
+  alerts     Alert[]
+}
+
+model TelemetryReading {
+  id        Int      @id @default(autoincrement())
+  deviceId  String
+  gatewayId String
+  voltage   Float
+  current   Float
+  power     Float
+  energy    Float
+  rssi      Int?
+  createdAt DateTime @default(now())
+  device    Device   @relation(fields: [deviceId], references: [deviceId])
+  gateway   Gateway  @relation(fields: [gatewayId], references: [gatewayId])
+
+  @@index([deviceId])
+  @@index([gatewayId])
+  @@index([createdAt])
+}
+
+model Alert {
+  id         Int       @id @default(autoincrement())
+  deviceId   String
+  type       String
+  message    String
+  severity   String
+  isResolved Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+  device     Device    @relation(fields: [deviceId], references: [deviceId])
+
+  @@index([deviceId])
+  @@index([isResolved])
+}
+
+model SystemLog {
+  id        Int      @id @default(autoincrement())
+  source    String
+  level     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  displayName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
