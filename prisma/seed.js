@@ -3,22 +3,27 @@ const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
 
+const USERS = [
+  { email: 'kullanici1@enerji.com', password: '123456', displayName: 'Kullanıcı 1' },
+  { email: 'kullanici2@enerji.com', password: '123456', displayName: 'Kullanıcı 2' },
+];
+
 async function main() {
-  const email = 'demo@enerji.com';
-  const password = '123456';
-  const passwordHash = await bcrypt.hash(password, 10);
+  for (const u of USERS) {
+    const passwordHash = await bcrypt.hash(u.password, 10);
 
-  await prisma.user.upsert({
-    where: { email },
-    update: { passwordHash, displayName: 'Kullanıcı' },
-    create: {
-      email,
-      passwordHash,
-      displayName: 'Kullanıcı',
-    },
-  });
+    await prisma.user.upsert({
+      where: { email: u.email },
+      update: { passwordHash, displayName: u.displayName },
+      create: {
+        email: u.email,
+        passwordHash,
+        displayName: u.displayName,
+      },
+    });
 
-  console.log('Seed: demo user ready (demo@enerji.com / 123456)');
+    console.log(`Seed: ${u.email} / ${u.password} (${u.displayName})`);
+  }
 }
 
 main()

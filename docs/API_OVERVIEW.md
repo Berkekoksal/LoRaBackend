@@ -12,7 +12,10 @@ Bu dokuman LoRaBackend REST API ozetini icerir.
   - **Body**: `email`, `password`
   - **200**: `{ user, token }`
 
-Demo kullanici (seed): `demo@enerji.com` / `123456`
+Demo kullanicilar (seed):
+
+- `kullanici1@enerji.com` / `123456` — Kullanıcı 1
+- `kullanici2@enerji.com` / `123456` — Kullanıcı 2
 
 ## Gateway API
 

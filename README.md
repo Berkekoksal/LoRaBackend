@@ -38,7 +38,7 @@ npm run dev
 
 ```powershell
 # Login
-$body = '{"email":"demo@enerji.com","password":"123456"}'
+$body = '{"email":"kullanici1@enerji.com","password":"123456"}'
 $r = Invoke-RestMethod -Uri "http://localhost:3000/api/auth/login" -Method POST -ContentType "application/json" -Body $body
 $token = $r.data.token
 
@@ -50,6 +50,19 @@ Invoke-RestMethod -Uri "http://localhost:3000/api/mobile/devices" -Headers $head
 ## Socket.IO
 
 Telemetri kaydedildiginde `new-reading` eventi yayinlanir. Mobil uygulama ayni origin uzerinden baglanir.
+
+## Demo kullanicilar (seed)
+
+| E-posta | Sifre | displayName |
+|---------|-------|-------------|
+| `kullanici1@enerji.com` | `123456` | Kullanıcı 1 |
+| `kullanici2@enerji.com` | `123456` | Kullanıcı 2 |
+
+Olusturma: `npm run db:seed` (upsert — yoksa ekler, varsa gunceller)
+
+## Render Deploy
+
+Detaylar: [docs/RENDER_DEPLOY.md](docs/RENDER_DEPLOY.md)
 
 ## Railway Deploy
 

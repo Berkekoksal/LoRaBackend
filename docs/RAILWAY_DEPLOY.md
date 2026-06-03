@@ -40,7 +40,10 @@ Railway shell veya local:
 npm run db:seed
 ```
 
-Demo kullanici: `demo@enerji.com` / `123456`
+Demo kullanicilar (seed):
+
+- `kullanici1@enerji.com` / `123456`
+- `kullanici2@enerji.com` / `123456`
 
 ## Mobil production
 
@@ -70,7 +73,7 @@ curl https://<app>.up.railway.app/api/health
 # Login
 curl -X POST https://<app>.up.railway.app/api/auth/login `
   -H "Content-Type: application/json" `
-  -d '{"email":"demo@enerji.com","password":"123456"}'
+  -d '{"email":"kullanici1@enerji.com","password":"123456"}'
 
 # Telemetry (gateway key)
 curl -X POST https://<app>.up.railway.app/api/gateway/telemetry `
